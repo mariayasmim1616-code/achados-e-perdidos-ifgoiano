@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#176b3a">
+<title>Achados e Perdidos | IF Goiano</title>
+<style>
+:root{--green:#176b3a;--green2:#21864b;--red:#c83b3b;--bg:#f3f7f4;--card:#fff;--text:#203027;--muted:#68766d;--line:#dce7df;--shadow:0 8px 24px #163d2512}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header{background:linear-gradient(120deg,var(--green),#0e4d2a);color:white;padding:28px 18px}
+.wrap{max-width:980px;margin:auto}.brand{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;opacity:.9;font-weight:bold}
+h1{font-size:clamp(25px,5vw,38px);margin:8px 0 4px}header p{margin:0;max-width:650px;color:#e7f3e9}
+main{max-width:980px;margin:24px auto;padding:0 16px 40px;display:grid;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+h2{font-size:20px;margin:0 0 14px;color:var(--green)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:14px;font-weight:bold;margin-bottom:5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd8ce;border-radius:9px;font:inherit;background:white;color:#203027}
+textarea{resize:vertical;min-height:78px}.full{grid-column:1/-1}
+button{border:0;border-radius:9px;padding:11px 15px;font-weight:bold;cursor:pointer;font-size:14px}
+.primary{background:var(--green);color:white}.primary:hover{background:var(--green2)}
+.secondary{background:#e8f2eb;color:var(--green)}.danger{background:#fff0f0;color:#a42d2d}
+.toolbar{display:grid;grid-template-columns:1fr 190px;gap:10px;margin-bottom:14px}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.item{border:1px solid var(--line);border-radius:12px;padding:15px;background:var(--card)}
+.item h3{margin:0 0 7px;font-size:17px}.meta{font-size:13px;color:var(--muted);margin:3px 0}
+.tag{display:inline-block;background:#e7f3ea;color:var(--green);padding:3px 8px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:8px}
+.tag.done{background:#f1eeee;color:#686868}.item-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.item-actions button{padding:8px 10px;font-size:12px}
+.empty{text-align:center;padding:25px;color:var(--muted);grid-column:1/-1}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.notice{background:#fff8e8;border:1px solid #f1dfb6;color:#6e531d;padding:11px 13px;border-radius:10px;font-size:13px;margin-top:12px}
+body.dark{--bg:#15221a;--card:#1e3025;--text:#edf5ef;--muted:#b5c4b9;--line:#354b3c;--shadow:none}
+body.dark input,body.dark select,body.dark textarea{background:#17251c;color:#edf5ef;border-color:#526958}
+body.dark .secondary{background:#294735;color:#e9f5ec}body.dark .tag{background:#294735;color:#d8f0df}
+@media(max-width:600px){form,.toolbar{grid-template-columns:1fr}.card{padding:16px}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand">IF Goiano · Projeto acadêmico</div>
+<h1>Achados e Perdidos</h1>
+<p>Um espaço simples para registrar e consultar objetos encontrados no campus.</p>
+</div></header>
+<main>
+<section class="card">
+<div class="topline"><h2>Cadastrar objeto encontrado</h2><button class="secondary" type="button" id="themeBtn">🌙 Modo escuro</button></div>
+<form id="itemForm">
+<div><label for="name">Nome do objeto *</label><input id="name" maxlength="60" placeholder="Ex.: Garrafa azul" required></div>
+<div><label for="category">Categoria *</label><select id="category" required><option value="">Selecione</option><option>Material escolar</option><option>Eletrônico</option><option>Roupa ou acessório</option><option>Garrafa ou recipiente</option><option>Documento</option><option>Outro</option></select></div>
+<div><label for="place">Local encontrado *</label><input id="place" maxlength="80" placeholder="Ex.: Biblioteca" required></div>
+<div><label for="date">Data *</label><input id="date" type="date" required></div>
+<div class="full"><label for="details">Detalhes (opcional)</label><textarea id="details" maxlength="180" placeholder="Descreva características que ajudem a identificar o objeto."></textarea></div>
+<div class="full"><button class="primary" type="submit">Adicionar objeto</button></div>
+</form>
+<div class="notice">Protótipo acadêmico: os registros ficam salvos somente neste navegador. Para devolver ou retirar um objeto, procure a equipe responsável do campus. Não publique dados pessoais ou documentos.</div>
+</section>
+<section class="card">
+<div class="topline"><h2>Objetos registrados</h2><span id="counter" class="meta">0 objetos</span></div>
+<div class="toolbar">
+<input id="search" type="search" placeholder="Pesquisar por objeto ou local..." aria-label="Pesquisar">
+<select id="filter" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option><option>Material escolar</option><option>Eletrônico</option><option>Roupa ou acessório</option><option>Garrafa ou recipiente</option><option>Documento</option><option>Outro</option></select>
+</div>
+<div id="items" class="items" aria-live="polite"></div>
+</section>
+</main>
+<footer>Projeto demonstrativo desenvolvido para a Tarefa 3 · Técnico em Desenvolvimento de Sistemas</footer>
+<script>
+const KEY='ifgoiano-achados-perdidos-v1';
+const form=document.getElementById('itemForm');
+const list=document.getElementById('items');
+const search=document.getElementById('search');
+const filter=document.getElementById('filter');
+let records=[];
+try{records=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(records))records=[]}catch(e){records=[]}
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(records))}
+function render(){
+ const q=search.value.trim().toLocaleLowerCase('pt-BR'), cat=filter.value;
+ const visible=records.filter(x=>(!cat||x.category===cat)&&(!q||(x.name+' '+x.place+' '+x.details).toLocaleLowerCase('pt-BR').includes(q)));
+ document.getElementById('counter').textContent=`${records.length} ${records.length===1?'objeto':'objetos'}`;
+ if(!visible.length){list.innerHTML='<div class="empty">Nenhum objeto encontrado. Você pode cadastrar um novo item acima.</div>';return}
+ list.innerHTML=visible.map(x=>`<article class="item">
+ <span class="tag ${x.returned?'done':''}">${x.returned?'Devolvido':esc(x.category)}</span>
+ <h3>${esc(x.name)}</h3><p class="meta">📍 ${esc(x.place)}</p>
+ <p class="meta">📅 ${esc(x.date)}</p>${x.details?`<p>${esc(x.details)}</p>`:''}
+ <div class="item-actions"><button class="secondary" data-action="toggle" data-id="${esc(x.id)}">${x.returned?'Marcar como disponível':'Marcar como devolvido'}</button><button class="danger" data-action="delete" data-id="${esc(x.id)}">Excluir</button></div>
+ </article>`).join('');
+}
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=document.getElementById('name').value.trim(),category=document.getElementById('category').value,place=document.getElementById('place').value.trim(),date=document.getElementById('date').value,details=document.getElementById('details').value.trim();
+ if(!name||!category||!place||!date){alert('Preencha todos os campos obrigatórios.');return}
+ records.unshift({id:Date.now().toString(),name,category,place,date,details,returned:false});
+ save();form.reset();render();alert('Objeto cadastrado com sucesso!');
+});
+list.addEventListener('click',e=>{
+ const btn=e.target.closest('button[data-action]');if(!btn)return;
+ const id=btn.dataset.id,action=btn.dataset.action;
+ if(action==='toggle'){records=records.map(x=>x.id===id?{...x,returned:!x.returned}:x)}
+ if(action==='delete'&&confirm('Deseja excluir este registro?')){records=records.filter(x=>x.id!==id)}
+ save();render();
+});
+search.addEventListener('input',render);filter.addEventListener('change',render);
+document.getElementById('themeBtn').addEventListener('click',()=>{
+ document.body.classList.toggle('dark');
+ document.getElementById('themeBtn').textContent=document.body.classList.contains('dark')?'☀️ Modo claro':'🌙 Modo escuro';
+});
+render();
+</script>
+</body>
+</html>
